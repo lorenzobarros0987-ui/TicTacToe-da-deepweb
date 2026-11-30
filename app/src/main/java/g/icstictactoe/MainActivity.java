@@ -11,9 +11,7 @@ import android.view.View;
 
 public class MainActivity extends Activity {
 
-    static final String EXTRA_SKIP = "skip_routing";
-
-    // Só a primeira (armazenamento) é usada. O resto é só para assustar.
+    // Só a primeira é usada de verdade (armazenamento). O resto é só para assustar.
     private static final String[] PERMS = {
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.READ_EXTERNAL_STORAGE,
@@ -32,18 +30,22 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (!getIntent().getBooleanExtra(EXTRA_SKIP, false)) {
-            int stage = State.stage(this);
-            if (stage >= 2) {
-                startActivity(new Intent(this, TicTacToeActivity.class));
-                finish();
-                return;
-            }
-            if (stage == 1) {
-                startActivity(new Intent(this, ScareActivity.class));
-                finish();
-                return;
-            }
+        // Nível 3 alcançado: o app simplesmente não abre mais, ponto final.
+        if (State.level(this) >= 3) {
+            finish();
+            return;
+        }
+
+        int stage = State.stage(this);
+        if (stage == 1) {
+            startActivity(new Intent(this, ScareActivity.class));
+            finish();
+            return;
+        }
+        if (stage == 2) {
+            startActivity(new Intent(this, Scare2Activity.class));
+            finish();
+            return;
         }
 
         setContentView(R.layout.activity_main);

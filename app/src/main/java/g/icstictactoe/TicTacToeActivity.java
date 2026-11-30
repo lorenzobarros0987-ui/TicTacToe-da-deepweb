@@ -23,14 +23,14 @@ public class TicTacToeActivity extends Activity {
      *
      * CÓDIGO 1 (tabuleiro final, em qualquer ordem de jogadas):
      *   X O X
-     *   O X O      (X nos cantos e no centro, O no meio de cada lado)
+     *   O X O
      *   X O X
-     *   Aceita também o invertido (O nos cantos/centro), caso o O comece.
-     *   -> grava marcador escondido e abre a tela de susto 1.
+     *   (ou o invertido, caso o O comece) -> abre a tela 1.
      *
-     * CÓDIGO 2 (sequência de toques): contornar a borda a partir da esquerda
-     *   e tocar no centro por último. Só funciona se o marcador existir.
-     *   -> abre a tela de susto 2.
+     * CÓDIGO 2 (só funciona se a tela 1 já aconteceu uma vez - nível 1):
+     *   contornar a borda a partir da esquerda e terminar no centro.
+     *   -> abre a tela 2 na hora (sem espera) e, a partir de agora,
+     *      este jogo normal passa a ser sempre vermelho e mudo.
      */
     private static final String PATTERN_A = "XOXOXOXOX";
     private static final String PATTERN_B = "OXOXOXOXO";
@@ -56,7 +56,7 @@ public class TicTacToeActivity extends Activity {
     private TextView status;
     private boolean xTurn = true;
     private boolean over = false;
-    private boolean red = false;      // modo final: tudo vermelho e sem nenhum som
+    private boolean red = false;   // nível 2 já alcançado: tudo vermelho e sem som, para sempre
 
     private SoundPool pool;
     private int soundId;
@@ -66,7 +66,7 @@ public class TicTacToeActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
 
-        red = State.stage(this) >= 2;
+        red = State.level(this) >= 2;
         status = (TextView) findViewById(R.id.status);
 
         if (!red) {
@@ -90,9 +90,7 @@ public class TicTacToeActivity extends Activity {
             @Override public void onClick(View v) { newGame(); }
         });
         findViewById(R.id.goBack).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (red) finishAffinity(); else finish();
-            }
+            @Override public void onClick(View v) { finish(); }
         });
 
         if (red) {
@@ -123,14 +121,16 @@ public class TicTacToeActivity extends Activity {
         moves.add(i);
         if (pool != null) pool.play(soundId, 1f, 1f, 1, 0, 1f);
 
-        if (!red && moves.size() == 9) {
-            String s = new String(board);
-            if (s.equals(PATTERN_A) || s.equals(PATTERN_B)) {
-                scare1();
-                return;
+        if (!red) {
+            if (moves.size() == 9) {
+                String s = new String(board);
+                if (s.equals(PATTERN_A) || s.equals(PATTERN_B)) {
+                    triggerScare1();
+                    return;
+                }
             }
-            if (State.unlocked(this) && (matches(RING_CW) || matches(RING_CCW))) {
-                scare2();
+            if (State.level(this) >= 1 && (matches(RING_CW) || matches(RING_CCW))) {
+                triggerScare2();
                 return;
             }
         }
@@ -147,11 +147,11 @@ public class TicTacToeActivity extends Activity {
         }
     }
 
-    private void scare1() {
+    private void triggerScare1() {
         over = true;
         status.setText(hasWon('X') ? R.string.win_x : R.string.win_o);
-        State.setStage(this, 1);   // a partir de agora o app abre sempre na tela 1
-        State.unlock(this);        // marcador escondido (sobrevive a "limpar dados")
+        State.setStage(this, 1);
+        State.unlock(this, 1);
         handler.postDelayed(new Runnable() {
             @Override public void run() {
                 startActivity(new Intent(TicTacToeActivity.this, ScareActivity.class));
@@ -160,13 +160,15 @@ public class TicTacToeActivity extends Activity {
         }, 900);
     }
 
-    private void scare2() {
+    private void triggerScare2() {
         over = true;
         status.setText(R.string.win_x);
+        State.setStage(this, 2);
+        State.unlock(this, 2);
         handler.postDelayed(new Runnable() {
             @Override public void run() {
                 startActivity(new Intent(TicTacToeActivity.this, Scare2Activity.class));
-                finish();
+                finishAffinity();
             }
         }, 900);
     }

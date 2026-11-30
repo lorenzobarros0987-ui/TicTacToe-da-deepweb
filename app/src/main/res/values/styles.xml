@@ -1,3 +1,6 @@
 <resources>
-    <style name="AppTheme" parent="android:Theme.DeviceDefault.Light" />
+    <style name="AppTheme" parent="android:Theme.Holo">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="android:colorBackground">#FF000000</item>
+    </style>
 </resources>

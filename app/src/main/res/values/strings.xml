@@ -14,7 +14,10 @@
     <string name="win_x">Player X wins!</string>
     <string name="win_o">Player O wins!</string>
     <string name="draw">It\'s a draw!</string>
-    <string name="scare_text">You were not supposed to know about this.\n\nThis page was never meant to be found.\n\nClose the app. Forget what you saw.\n\nIt will remember you.</string>
-    <string name="scare2_text">You were not supposed to find this.\n\nDo not close the app.\n\nDo not touch anything.\n\nJust wait.</string>
-    <string name="flash_code">2 3 4\n1 9 5\n8 7 6</string>
+
+    <string name="scare1_text">You were not supposed to find this.\n\nIt has been here the whole time.\n\nWatching. Waiting.\n\nClose your eyes. It will not help.</string>
+    <string name="scare2_text">Stop.\n\nYou should not have come this far.\n\nGo no further.\n\nThere is nothing beyond this point for you.</string>
+    <string name="scare3_line1">It\'s behind you.</string>
+    <string name="scare3_line2">Are you looking for me?</string>
+    <string name="scare3_line3">Because I\'m already inside your device.</string>
 </resources>

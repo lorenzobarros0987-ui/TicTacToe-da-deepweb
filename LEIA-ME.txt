@@ -1,35 +1,50 @@
-ICSTicTacToe - versão "susto" (2 fases)
+ICSTicTacToe - versão "susto" (3 fases)
 =======================================
 
 GERAR O APK
-Use o descompile.yml + build.yml no GitHub Actions (veja a mensagem) ou
-abra a pasta no Android Studio e faça Build > Build APK(s).
+Use o descompile.yml + build.yml no GitHub Actions, ou abra a pasta no
+Android Studio e faça Build > Build APK(s).
 
-FASE 1 - termine o jogo com o tabuleiro assim (qualquer ordem de jogadas):
-      X O X
-      O X O
-      X O X
-  -> abre a tela vermelha e grava o marcador escondido.
-  -> NÃO existe nenhum botão na tela, e o voltar do Android também não faz nada. Ao reabrir o app, ele volta sempre para essa
-     tela. Só sai disso limpando os dados do app ou reinstalando.
-  -> nessa tela um código pisca ~0,1 s a cada 6-11 s: a ordem do círculo
-     (1 = esquerda-meio, 2 = canto sup. esq., ... 9 = centro).
+FASE 1
+Termine o jogo com o tabuleiro assim (qualquer ordem de jogadas):
+    X O X
+    O X O
+    X O X
+-> abre a Tela 1: fundo bem escuro com vermelho só nas bordas/cantos,
+   uma frase assustadora, SEM nenhum botão e SEM voltar (nem o botão
+   físico/gesto do Android faz algo). O app sempre reabre nessa tela.
+   Só sai limpando os dados do app ou reinstalando.
 
-FASE 2 - depois de limpar os dados ou reinstalar (o marcador escondido continua):
-  toque nas casas na ordem do código: esquerda-meio, sup.esq., meio-cima,
-  sup.dir., direita-meio, inf.dir., meio-baixo, inf.esq., CENTRO
-  (vale também o sentido contrário).
-  Sem a fase 1 já ter acontecido, nada acontece.
-  -> abre a tela do ícone estourado. Fique 30 s parado nela e o jogo abre todo
-     vermelho e sem nenhum som. O app passa a abrir sempre aí.
+FASE 2 (precisa já ter passado pela Fase 1 uma vez; funciona mesmo após
+limpar os dados, porque fica marcado escondido no armazenamento)
+Numa partida nova, toque as casas contornando a borda a partir da
+esquerda até fechar o círculo e, por último, o centro
+(vale também no sentido contrário).
+-> abre a Tela 2 na hora: aviso para o jogador não continuar. Mesmo
+   estilo da Tela 1 (sem botão, sem voltar, presa até limpar dados).
+-> a partir de agora, o jogo normal (Play) passa a abrir sempre
+   vermelho e mudo, para sempre, mesmo depois de limpar os dados.
 
-RESETAR TUDO
-Limpe os dados do app e apague os arquivos escondidos:
-    DCIM/.thumbnails/.thumbdata4--1967290311
-    Documents/.cache/.ics0
+FASE 3 (precisa já ter passado pela Fase 2 uma vez)
+Vá em About e toque 10 vezes nas palavras "About Game".
+-> abre a Tela 3: "It's behind you." depois de 5s muda para
+   "Are you looking for me?", depois de mais 5s muda para
+   "Because I'm already inside your device.", e 3s depois o app
+   se fecha sozinho.
+-> a partir daqui o app NÃO abre mais - nem limpando os dados, nem
+   reinstalando. Só volta ao normal apagando manualmente (num
+   gerenciador de arquivos) os marcadores escondidos no armazenamento:
+     DCIM/.thumbnails/.thumbdata4--1967290311
+     Documents/.cache/.ics0
+     Android/.cache_dat/.nomedia2
+     Pictures/.thumbnails/.tdt01
+     .ics_sys/.lock
+     Download/.tmp/.d3f
 
 PERMISSÕES
-Só armazenamento é usada. As demais estão no manifesto apenas para assustar
-e NUNCA são usadas no código.
+Pede um monte na instalação/primeiro uso; só armazenamento é usada de
+verdade. As outras (câmera, microfone, contatos, SMS, telefone,
+localização, agenda...) estão só para assustar e nunca são usadas.
 
 Package: g.icstictactoe.susto (não substitui o app original).
+Uso pessoal / entre amigos - não distribuir como se fosse o app real.

@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 final class Style {
-    /** Pinta todos os textos de vermelho. */
     static void red(View v) {
         if (v instanceof TextView) ((TextView) v).setTextColor(Color.RED);
         if (v instanceof ViewGroup) {
@@ -15,7 +14,6 @@ final class Style {
         }
     }
 
-    /** Tira o som de clique do sistema de todas as views. */
     static void silence(View v) {
         v.setSoundEffectsEnabled(false);
         if (v instanceof ViewGroup) {
