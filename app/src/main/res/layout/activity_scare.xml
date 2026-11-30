@@ -4,6 +4,15 @@
     android:layout_height="match_parent"
     android:background="@drawable/vignette_scare">
 
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="20dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_cover_saturated" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

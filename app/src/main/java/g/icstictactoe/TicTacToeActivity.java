@@ -174,6 +174,7 @@ public class TicTacToeActivity extends Activity {
     }
 
     private boolean matches(int[] sequence) {
+        if (moves.size() != 9) return false;   // evita IndexOutOfBounds com toques parciais
         for (int k = 0; k < 9; k++) {
             if (moves.get(k) != sequence[k]) return false;
         }
