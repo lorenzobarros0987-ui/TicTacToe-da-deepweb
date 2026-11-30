@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'g.icstictactoe'
+    compileSdk 34
+
+    defaultConfig {
+        // ID diferente do app original, para não se passar por ele
+        applicationId "g.icstictactoe.susto"
+        minSdk 21
+        // 28 de propósito: permite gravar o marcador escondido no armazenamento com File
+        targetSdk 28
+        versionCode 4
+        versionName "2.0-susto"
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

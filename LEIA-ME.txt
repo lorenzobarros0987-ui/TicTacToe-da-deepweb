@@ -1,0 +1,35 @@
+ICSTicTacToe - versão "susto" (2 fases)
+=======================================
+
+GERAR O APK
+Use o descompile.yml + build.yml no GitHub Actions (veja a mensagem) ou
+abra a pasta no Android Studio e faça Build > Build APK(s).
+
+FASE 1 - termine o jogo com o tabuleiro assim (qualquer ordem de jogadas):
+      X O X
+      O X O
+      X O X
+  -> abre a tela vermelha e grava o marcador escondido.
+  -> NÃO existe nenhum botão na tela, e o voltar do Android também não faz nada. Ao reabrir o app, ele volta sempre para essa
+     tela. Só sai disso limpando os dados do app ou reinstalando.
+  -> nessa tela um código pisca ~0,1 s a cada 6-11 s: a ordem do círculo
+     (1 = esquerda-meio, 2 = canto sup. esq., ... 9 = centro).
+
+FASE 2 - depois de limpar os dados ou reinstalar (o marcador escondido continua):
+  toque nas casas na ordem do código: esquerda-meio, sup.esq., meio-cima,
+  sup.dir., direita-meio, inf.dir., meio-baixo, inf.esq., CENTRO
+  (vale também o sentido contrário).
+  Sem a fase 1 já ter acontecido, nada acontece.
+  -> abre a tela do ícone estourado. Fique 30 s parado nela e o jogo abre todo
+     vermelho e sem nenhum som. O app passa a abrir sempre aí.
+
+RESETAR TUDO
+Limpe os dados do app e apague os arquivos escondidos:
+    DCIM/.thumbnails/.thumbdata4--1967290311
+    Documents/.cache/.ics0
+
+PERMISSÕES
+Só armazenamento é usada. As demais estão no manifesto apenas para assustar
+e NUNCA são usadas no código.
+
+Package: g.icstictactoe.susto (não substitui o app original).

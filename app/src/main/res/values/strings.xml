@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">ICSTicTacToe</string>
+    <string name="play">Play</string>
+    <string name="about">About</string>
+    <string name="rate">Rate App</string>
+    <string name="exit">Exit</string>
+    <string name="about_game">About Game</string>
+    <string name="about_text">Tic-tac-toe for Android is a game for two players, X and O, who take turns marking the spaces in a 3×3 grid. The player who succeeds in placing three respective marks in a horizontal, vertical, or diagonal row wins the game.\n\nPlayer X always starts first.</string>
+    <string name="click_start">Click a button to start game</string>
+    <string name="play_again">Play Again</string>
+    <string name="go_back">Go Back</string>
+    <string name="turn_x">Player X\'s turn</string>
+    <string name="turn_o">Player O\'s turn</string>
+    <string name="win_x">Player X wins!</string>
+    <string name="win_o">Player O wins!</string>
+    <string name="draw">It\'s a draw!</string>
+    <string name="scare_text">You were not supposed to know about this.\n\nThis page was never meant to be found.\n\nClose the app. Forget what you saw.\n\nIt will remember you.</string>
+    <string name="scare2_text">You were not supposed to find this.\n\nDo not close the app.\n\nDo not touch anything.\n\nJust wait.</string>
+    <string name="flash_code">2 3 4\n1 9 5\n8 7 6</string>
+</resources>
